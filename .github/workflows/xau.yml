@@ -48,12 +48,17 @@ jobs:
       CENT_BALANCE_USC: ${{ secrets.CENT_BALANCE_USC || vars.CENT_BALANCE_USC }}
       BROKER_OFFSET: ${{ secrets.BROKER_OFFSET || vars.BROKER_OFFSET }}
       H4_RESAMPLE_OFFSET: ${{ secrets.H4_RESAMPLE_OFFSET || vars.H4_RESAMPLE_OFFSET }}
+      # Opsional: jeda notifikasi "bot masih hidup" ke Telegram (menit). Kosong = default di kode (120)
+      HEARTBEAT_MINUTES: ${{ secrets.HEARTBEAT_MINUTES || vars.HEARTBEAT_MINUTES }}
       LOOP_MINUTES: "335"
       BOT_MODE: ${{ inputs.mode == 'tes' && 'cek' || '' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          # ref eksplisit = selalu ambil ujung branch TERBARU (bukan SHA saat run diantrekan),
+          # supaya state/state.json tidak basi bila run ini sempat mengantre di belakang run lain
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -79,7 +84,9 @@ jobs:
           git add state/state.json || true
           git diff --staged --quiet || git commit -m "chore: update sniper state [skip ci]"
           for i in 1 2 3; do
-            git pull --rebase origin "$BRANCH" || git rebase --abort || true
+            # -X theirs saat rebase = versi state LOKAL (run ini) menang bila bentrok; hanya satu run yang
+            # menulis state pada satu waktu (concurrency), jadi versi lokal selalu yang terbaru
+            git pull --rebase -X theirs origin "$BRANCH" || git rebase --abort || true
             if git push origin "HEAD:$BRANCH"; then
               break
             fi
@@ -93,13 +100,23 @@ jobs:
         run: |
           DOW=$(date -u +%u)   # 1=Senin ... 5=Jumat, 6=Sabtu, 7=Minggu
           HOUR=$(date -u +%H)
+          RUN_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          # Kabari Telegram (gagal kirim tidak boleh menggagalkan langkah ini)
+          notify() {
+            curl -s -m 20 -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
+              --data-urlencode "text=$1" > /dev/null || true
+          }
           if [ ! -f state/continue ]; then
             echo "Tidak ada state/continue (run berhenti tidak normal atau dibatalkan). Pemicu cron akan menyusul."
+            notify "⚠️ XAU Sniper: run berhenti tidak normal (crash atau dibatalkan). Pemicu otomatis akan menyambung paling lama 2 jam lagi. Log: ${RUN_URL}"
             exit 0
           fi
           # Hari kerja saja; Jumat setelah 22:00 UTC pasar emas sudah tutup
           if [ "$DOW" -le 5 ] && ! { [ "$DOW" -eq 5 ] && [ "$((10#$HOUR))" -ge 22 ]; }; then
-            gh workflow run xau.yml --ref "${{ github.ref_name }}" -f mode=normal
+            if ! gh workflow run xau.yml --ref "${{ github.ref_name }}" -f mode=normal; then
+              notify "⚠️ XAU Sniper: estafet otomatis GAGAL dipicu. Pemicu cron akan menyambung paling lama 2 jam lagi. Log: ${RUN_URL}"
+            fi
           else
             echo "Akhir pekan / pasar tutup, estafet dihentikan."
           fi
