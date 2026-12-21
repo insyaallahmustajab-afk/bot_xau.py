@@ -1,6 +1,24 @@
 {
-  "alive_ping": 1797779397.28395,
+  "alive_ping": 1797808801.33543,
   "signals_log": {},
-  "tg_offset": 227272616,
-  "broker_offset": 1.41
+  "tg_offset": 227272617,
+  "broker_offset": 1.41,
+  "news": {
+    "ts": 1797816645.393798,
+    "items": [
+      [
+        "2026-12-23T20:30:00+07:00",
+        "Core PCE Price Index m/m"
+      ],
+      [
+        "2026-12-23T20:30:00+07:00",
+        "Final GDP q/q"
+      ]
+    ]
+  },
+  "areas": {
+    "BUY915": {
+      "conf": 0
+    }
+  }
 }
