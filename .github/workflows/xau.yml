@@ -11,17 +11,24 @@ on:
           - normal
           - tes
   schedule:
-    # UTC. Pemicu cadangan tiap 6 jam pada hari kerja (Senin-Jumat).
-    - cron: "0 */6 * * 1-5"
-    # Sabtu 01:55 UTC = 08:55 WIB, agar audit mingguan Sabtu 09:00 WIB tepat waktu.
+    # UTC. Menit 17 sengaja dipilih (bukan menit 0) karena menit 0 adalah yang tersibuk di GitHub,
+    # sehingga pemicu sering terlambat. Pemicu ini juga PEMULIH OTOMATIS: bila estafet terputus
+    # (run crash atau dibatalkan), run baru menyusul paling lama 2 jam kemudian.
+    - cron: "17 */2 * * 1-4"
+    - cron: "17 0-20/2 * * 5"
+    # Minggu 22:17 UTC: pasar emas baru buka, bot siap sebelum Senin pagi WIB
+    - cron: "17 22 * * 0"
+    # Sabtu 01:55 UTC = 08:55 WIB, agar audit mingguan Sabtu 09:00 WIB tepat waktu
     - cron: "55 1 * * 6"
 
 permissions:
   contents: write
   actions: write
 
+# Tes memakai grup antrean sendiri supaya tidak menunggu run "normal" yang berjalan 5,5 jam.
+# Run normal tetap satu per satu (tidak pernah tumpang tindih).
 concurrency:
-  group: xau-diamond
+  group: xau-diamond-${{ inputs.mode == 'tes' && 'tes' || 'main' }}
   cancel-in-progress: false
 
 jobs:
@@ -64,7 +71,7 @@ jobs:
         run: python bot_xau.py
 
       - name: Auto-save state anti-bentrok
-        if: always()
+        if: always() && inputs.mode != 'tes'
         run: |
           BRANCH="${{ github.ref_name }}"
           git config user.name "xau-sniper-bot"
@@ -80,14 +87,14 @@ jobs:
           done
 
       - name: Estafet otomatis
-        if: always()
+        if: always() && inputs.mode != 'tes'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           DOW=$(date -u +%u)   # 1=Senin ... 5=Jumat, 6=Sabtu, 7=Minggu
           HOUR=$(date -u +%H)
           if [ ! -f state/continue ]; then
-            echo "Tidak ada state/continue, estafet tidak dipicu."
+            echo "Tidak ada state/continue (run berhenti tidak normal atau dibatalkan). Pemicu cron akan menyusul."
             exit 0
           fi
           # Hari kerja saja; Jumat setelah 22:00 UTC pasar emas sudah tutup
