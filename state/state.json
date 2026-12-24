@@ -1,10 +1,10 @@
 {
-  "alive_ping": 1798060779.327911,
+  "alive_ping": 1798080931.03923,
   "signals_log": {},
   "tg_offset": 227272623,
   "broker_offset": 1.41,
   "news": {
-    "ts": 1798075838.623759,
+    "ts": 1798100480.930005,
     "items": [
       [
         "2026-12-23T20:30:00+07:00",
@@ -44,12 +44,14 @@
       "berita_merah": 32
     },
     "2026-12-24": {
-      "di_luar_sesi": 242,
-      "zona_salah": 40,
-      "h4_lawan": 114
+      "di_luar_sesi": 527,
+      "zona_salah": 242,
+      "h4_lawan": 114,
+      "belum_konfirmasi": 5,
+      "skor_rendah": 1
     }
   },
-  "news_try": 1798075838.623759,
+  "news_try": 1798100480.930005,
   "heartbeat_ts": 1797917174.212394,
   "daily_audit_sent": "2026-12-23"
 }
