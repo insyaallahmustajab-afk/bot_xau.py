@@ -1,10 +1,10 @@
 {
-  "alive_ping": 1798080931.03923,
+  "alive_ping": 1798101080.175942,
   "signals_log": {},
   "tg_offset": 227272623,
   "broker_offset": 1.41,
   "news": {
-    "ts": 1798100480.930005,
+    "ts": 1798119038.071924,
     "items": [
       [
         "2026-12-23T20:30:00+07:00",
@@ -18,6 +18,15 @@
   },
   "areas": {
     "BUY915": {
+      "conf": 0
+    },
+    "BUY907": {
+      "conf": 0
+    },
+    "BUY904": {
+      "conf": 0
+    },
+    "BUY902": {
       "conf": 0
     }
   },
@@ -44,14 +53,14 @@
       "berita_merah": 32
     },
     "2026-12-24": {
-      "di_luar_sesi": 527,
-      "zona_salah": 242,
+      "di_luar_sesi": 843,
+      "zona_salah": 281,
       "h4_lawan": 114,
-      "belum_konfirmasi": 5,
+      "belum_konfirmasi": 77,
       "skor_rendah": 1
     }
   },
-  "news_try": 1798100480.930005,
+  "news_try": 1798119038.071924,
   "heartbeat_ts": 1797917174.212394,
   "daily_audit_sent": "2026-12-23"
 }
