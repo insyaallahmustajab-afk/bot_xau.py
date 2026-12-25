@@ -1,5 +1,5 @@
 {
-  "alive_ping": 1798121230.352686,
+  "alive_ping": 1798141378.331757,
   "signals_log": {},
   "tg_offset": 227272623,
   "broker_offset": 1.41,
@@ -61,7 +61,7 @@
       "skor_rendah": 255
     },
     "2026-12-25": {
-      "di_luar_sesi": 122
+      "di_luar_sesi": 204
     }
   },
   "news_try": 1798126290.063149,
