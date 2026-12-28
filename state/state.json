@@ -1,18 +1,14 @@
 {
-  "alive_ping": 1798262261.412719,
+  "alive_ping": 1798411461.999729,
   "signals_log": {},
   "tg_offset": 227272623,
   "broker_offset": 1.41,
   "news": {
-    "ts": 1798212722.411358,
+    "ts": 1798425045.514277,
     "items": [
       [
-        "2026-12-23T20:30:00+07:00",
-        "Core PCE Price Index m/m"
-      ],
-      [
-        "2026-12-23T20:30:00+07:00",
-        "Final GDP q/q"
+        "2026-12-31T02:00:00+07:00",
+        "FOMC Meeting Minutes"
       ]
     ]
   },
@@ -27,6 +23,9 @@
       "conf": 0
     },
     "BUY902": {
+      "conf": 0
+    },
+    "BUY910": {
       "conf": 0
     }
   },
@@ -70,9 +69,16 @@
     },
     "2026-12-26": {
       "di_luar_sesi": 121
+    },
+    "2026-12-28": {
+      "di_luar_sesi": 271,
+      "skor_rendah": 52,
+      "zona_salah": 122,
+      "belum_konfirmasi": 11,
+      "h4_lawan": 109
     }
   },
-  "news_try": 1798212722.411358,
+  "news_try": 1798425045.514277,
   "heartbeat_ts": 1797917174.212394,
   "daily_audit_sent": "2026-12-25",
   "weekly_audit_sent": "2026-12-26"
