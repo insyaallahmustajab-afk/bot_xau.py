@@ -1,10 +1,10 @@
 {
-  "alive_ping": 1798532361.877371,
+  "alive_ping": 1798552509.348327,
   "signals_log": {},
   "tg_offset": 227272623,
   "broker_offset": 1.41,
   "news": {
-    "ts": 1798551001.547215,
+    "ts": 1798558250.188954,
     "items": [
       [
         "2026-12-31T02:00:00+07:00",
@@ -35,15 +35,10 @@
     "d2026-12-24": 1,
     "d2026-12-25": 1,
     "w2026-12-26": 1,
-    "d2026-12-28": 1
+    "d2026-12-28": 1,
+    "d2026-12-29": 1
   },
   "block_stats": {
-    "2026-12-22": {
-      "di_luar_sesi": 924,
-      "tidak_ada_area_dekat": 31,
-      "zona_salah": 54,
-      "h4_lawan": 21
-    },
     "2026-12-23": {
       "di_luar_sesi": 955,
       "zona_salah": 636,
@@ -74,13 +69,17 @@
       "tidak_ada_area_dekat": 22
     },
     "2026-12-29": {
-      "di_luar_sesi": 841,
-      "zona_salah": 310,
-      "h4_lawan": 263
+      "di_luar_sesi": 872,
+      "zona_salah": 533,
+      "h4_lawan": 263,
+      "tidak_ada_area_dekat": 31
+    },
+    "2026-12-30": {
+      "di_luar_sesi": 158
     }
   },
-  "news_try": 1798551001.547215,
+  "news_try": 1798558250.188954,
   "heartbeat_ts": 1797917174.212394,
-  "daily_audit_sent": "2026-12-28",
+  "daily_audit_sent": "2026-12-29",
   "weekly_audit_sent": "2026-12-26"
 }
